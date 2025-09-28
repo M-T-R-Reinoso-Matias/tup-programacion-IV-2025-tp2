@@ -1,0 +1,53 @@
+### Crear una tarea (POST)
+POST http://localhost:3000/tareas
+Content-Type: application/json
+
+{
+  "nombre": "Entregar el practico 2",
+  "completada": false
+}
+
+### Crear otra tarea (POST)
+POST http://localhost:3000/tareas
+Content-Type: application/json
+
+{
+  "nombre": "Preparar la base de datos"
+}
+
+### Obtener todas las tareas (GET)
+GET http://localhost:3000/tareas
+
+### Obtener solo tareas completadas (GET con query)
+GET http://localhost:3000/tareas?completada=true
+
+### Obtener tarea por ID (GET)
+GET http://localhost:3000/tareas/1
+
+### Actualizar completamente una tarea (PUT)
+PUT http://localhost:3000/tareas/1
+Content-Type: application/json
+
+{
+  "nombre": "Entregar el practico 2",
+  "completada": true
+}
+
+### Actualizar parcialmente una tarea (PATCH) - solo el nombre
+PATCH http://localhost:3000/tareas/1
+Content-Type: application/json
+
+{
+  "nombre": "Entregar el practico 2 (entregado)"
+}
+
+### Actualizar parcialmente una tarea (PATCH) - solo el estado
+PATCH http://localhost:3000/tareas/1
+Content-Type: application/json
+
+{
+  "completada": true
+}
+
+### Eliminar una tarea (DELETE)
+DELETE http://localhost:3000/tareas/10
