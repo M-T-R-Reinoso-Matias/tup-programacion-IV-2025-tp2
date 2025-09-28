@@ -1,0 +1,27 @@
+### Crear un rectángulo (POST)
+POST http://localhost:3000/rectangulos
+Content-Type: application/json
+
+{
+  "ancho": 10,
+  "alto": 5
+}
+
+### Obtener todos los rectángulos (GET)
+GET http://localhost:3000/rectangulos
+
+### Obtener un rectángulo por ID (GET)
+GET http://localhost:3000/rectangulos/13
+
+### Actualizar un rectángulo (PUT)
+PUT http://localhost:3000/rectangulos/1
+Content-Type: application/json
+
+{
+  "ancho": 20,
+  "alto": 15
+}
+
+### Eliminar un rectángulo (DELETE)
+DELETE http://localhost:3000/rectangulos/1
+
