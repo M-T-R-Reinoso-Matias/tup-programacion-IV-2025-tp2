@@ -1,0 +1,129 @@
+### URL 
+@url=http://localhost:3000
+
+### Obtener todos los alumnos
+GET {{url}}/alumnos
+Content-Type: application/json
+
+###
+
+
+### Obtener todos los alumnos por id de la materia
+GET {{url}}/alumnos/materia/id/2
+Content-Type: application/json
+
+###
+
+
+### Obtener todos los alumnos por el nombre de la materia especifica
+GET {{url}}/alumnos/materia/nombre/Ingles
+Content-Type: application/json
+
+###
+
+
+### Crear un nuevo alumno (valido)
+POST {{url}}/alumnos
+Content-Type: application/json
+
+{
+  "nombre": "Reinoso Angel",
+  "materia_id": 1,
+  "nota1": 7,
+  "nota2": 8,
+  "nota3": 9
+}
+
+###
+
+### Crear alumno con nombre vacio
+POST {{url}}/alumnos
+Content-Type: application/json
+
+{
+  "nombre": "",
+  "materia_id": 1,
+  "nota1": 7,
+  "nota2": 8,
+  "nota3": 9
+}
+
+###
+
+### Crear alumno con notas invalidas (fuera de rango)
+POST {{url}}/alumnos
+Content-Type: application/json
+
+{
+  "nombre": "Pepe Fuera de rango",
+  "materia_id": 1,
+  "nota1": -1,
+  "nota2": 15,
+  "nota3": "nueve"
+}
+
+###
+
+### Crear alumno duplicado (mismo nombre + misma materia)
+POST {{url}}/alumnos
+Content-Type: application/json
+
+{
+  "nombre": "Carlos López",
+  "materia_id": 1,
+  "nota1": 6,
+  "nota2": 6,
+  "nota3": 6
+}
+
+###
+
+### Actualizar un alumno (válido)
+PUT {{url}}/alumnos/1
+Content-Type: application/json
+
+{
+  "nombre": "Reinoso Angel Actualizado",
+  "materia_id": 1,
+  "nota1": 9,
+  "nota2": 9,
+  "nota3": 10
+}
+
+###
+
+### Actualizar con ID invalido
+PUT {{url}}/alumnos/abc
+Content-Type: application/json
+
+{
+  "nombre": "Error Test",
+  "materia_id": 1,
+  "nota1": 5,
+  "nota2": 6,
+  "nota3": 7
+}
+
+###
+
+### Actualizar con datos faltantes
+PUT {{url}}/alumnos/1
+Content-Type: application/json
+
+{
+  "nombre": "Sin Notas",
+  "materia_id": 1
+}
+
+###
+
+### Eliminar alumno por ID valido
+DELETE {{url}}/alumnos/1
+Content-Type: application/json
+
+###
+
+### Eliminar alumno con ID invalido
+DELETE {{url}}/alumnos/abc
+Content-Type: application/json
+

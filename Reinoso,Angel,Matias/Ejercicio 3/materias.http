@@ -1,0 +1,48 @@
+### URL 
+@url=http://localhost:3000
+
+### Obtener todas las materias
+GET {{url}}/materias
+Content-Type: application/json
+
+###
+
+### Crear una nueva materia (valida)
+POST {{url}}/materias
+Content-Type: application/json
+
+{
+  "nombre": "Matematicas"
+}
+
+###
+
+### Crear materia con nombre vacio
+POST {{url}}/materias
+Content-Type: application/json
+
+{
+  "nombre": ""
+}
+
+###
+
+### Crear materia duplicada
+POST {{url}}/materias
+Content-Type: application/json
+
+{
+  "nombre": "Matematicas"
+}
+
+###
+
+### Eliminar materia por ID valido
+DELETE {{url}}/materias/1
+Content-Type: application/json
+
+###
+
+### Eliminar materia con ID invalido
+DELETE {{url}}/materias/xyz
+Content-Type: application/json
